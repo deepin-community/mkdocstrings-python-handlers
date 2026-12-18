@@ -5,6 +5,26 @@ and/or by overriding templates.
 
 ## CSS classes
 
+Our templates add [CSS](https://www.w3schools.com/Css/) classes to many HTML elements
+to make it possible for users to customize the resulting look and feel.
+
+To add CSS rules and style mkdocstrings' output,
+put them in a CSS file in your docs folder, for example in `docs/css/mkdocstrings.css`,
+and reference this file in [MkDocs' `extra_css` configuration option](https://www.mkdocs.org/user-guide/configuration/#extra_css):
+
+```yaml title="mkdocs.yml"
+extra_css:
+- css/mkdocstrings.css
+```
+
+Example:
+
+```css title="docs/css/mkdocstrings.css"
+.doc-section-title {
+  font-weight: bold;
+}
+```
+
 The following CSS classes are used in the generated HTML:
 
 - `doc`: on all the following elements
@@ -22,6 +42,8 @@ The following CSS classes are used in the generated HTML:
 - `doc-labels`: on `span`s wrapping the object's labels
     - `doc-label`: on `small` elements containing a label
         - `doc-label-LABEL`: same, where `LABEL` is replaced by the actual label
+- `doc-section-title`: on section titles (depend on the [selected style for section rendering][docstring_style])
+- `doc-section-item`: on section items (depend on the [selected style for section rendering][docstring_style])
 - `doc-md-description`: on `div`s containing HTML descriptions converted from Markdown docstrings
 - `doc-symbol`: on `code` tags of symbol types
     - `doc-symbol-heading`: on symbol types in headings
@@ -67,12 +89,14 @@ by overriding the values of our CSS variables, for example:
 
 ```css title="docs/css/mkdocstrings.css"
 [data-md-color-scheme="default"] {
+  --doc-symbol-parameter-fg-color: #df50af;
   --doc-symbol-attribute-fg-color: #0079ff;
   --doc-symbol-function-fg-color: #00dfa2;
   --doc-symbol-method-fg-color: #00dfa2;
   --doc-symbol-class-fg-color: #d1b619;
   --doc-symbol-module-fg-color: #ff0060;
 
+  --doc-symbol-parameter-bg-color: #df50af1a;
   --doc-symbol-attribute-bg-color: #0079ff1a;
   --doc-symbol-function-bg-color: #00dfa21a;
   --doc-symbol-method-bg-color: #00dfa21a;
@@ -81,12 +105,14 @@ by overriding the values of our CSS variables, for example:
 }
 
 [data-md-color-scheme="slate"] {
+  --doc-symbol-parameter-fg-color: #ffa8cc;
   --doc-symbol-attribute-fg-color: #963fb8;
   --doc-symbol-function-fg-color: #6d67e4;
   --doc-symbol-method-fg-color: #6d67e4;
   --doc-symbol-class-fg-color: #46c2cb;
   --doc-symbol-module-fg-color: #f2f7a1;
 
+  --doc-symbol-parameter-bg-color: #ffa8cc1a;
   --doc-symbol-attribute-bg-color: #963fb81a;
   --doc-symbol-function-bg-color: #6d67e41a;
   --doc-symbol-method-bg-color: #6d67e41a;
@@ -102,12 +128,14 @@ otherwise just override the variables at root level:
 
 ```css title="docs/css/mkdocstrings.css"
 :root {
+  --doc-symbol-parameter-fg-color: #df50af;
   --doc-symbol-attribute-fg-color: #0079ff;
   --doc-symbol-function-fg-color: #00dfa2;
   --doc-symbol-method-fg-color: #00dfa2;
   --doc-symbol-class-fg-color: #d1b619;
   --doc-symbol-module-fg-color: #ff0060;
 
+  --doc-symbol-parameter-bg-color: #df50af1a;
   --doc-symbol-attribute-bg-color: #0079ff1a;
   --doc-symbol-function-bg-color: #00dfa21a;
   --doc-symbol-method-bg-color: #00dfa21a;
@@ -122,12 +150,14 @@ otherwise just override the variables at root level:
 <div id="preview-symbol-colors">
   <style>
     [data-md-color-scheme="default"] #preview-symbol-colors {
+      --doc-symbol-parameter-fg-color: #df50af;
       --doc-symbol-attribute-fg-color: #0079ff;
       --doc-symbol-function-fg-color: #00dfa2;
       --doc-symbol-method-fg-color: #00dfa2;
       --doc-symbol-class-fg-color: #d1b619;
       --doc-symbol-module-fg-color: #ff0060;
 
+      --doc-symbol-parameter-bg-color: #df50af1a;
       --doc-symbol-attribute-bg-color: #0079ff1a;
       --doc-symbol-function-bg-color: #00dfa21a;
       --doc-symbol-method-bg-color: #00dfa21a;
@@ -136,12 +166,14 @@ otherwise just override the variables at root level:
     }
 
     [data-md-color-scheme="slate"] #preview-symbol-colors {
+      --doc-symbol-parameter-fg-color: #ffa8cc;
       --doc-symbol-attribute-fg-color: #963fb8;
       --doc-symbol-function-fg-color: #6d67e4;
       --doc-symbol-method-fg-color: #6d67e4;
       --doc-symbol-class-fg-color: #46c2cb;
       --doc-symbol-module-fg-color: #f2f7a1;
 
+      --doc-symbol-parameter-bg-color: #ffa8cc1a;
       --doc-symbol-attribute-bg-color: #963fb81a;
       --doc-symbol-function-bg-color: #6d67e41a;
       --doc-symbol-method-bg-color: #6d67e41a;
@@ -151,6 +183,7 @@ otherwise just override the variables at root level:
   </style>
   <p>
     Try cycling through the themes to see the colors for each theme:
+    <code class="doc-symbol doc-symbol-parameter"></code>
     <code class="doc-symbol doc-symbol-attribute"></code>
     <code class="doc-symbol doc-symbol-function"></code>
     <code class="doc-symbol doc-symbol-method"></code>
@@ -167,6 +200,10 @@ You can also change the actual symbol names.
 For example, to use single letters instead of truncated types:
 
 ```css title="docs/css/mkdocstrings.css"
+.doc-symbol-parameter::after {
+  content: "P";
+}
+
 .doc-symbol-attribute::after {
   content: "A";
 }
@@ -193,6 +230,10 @@ For example, to use single letters instead of truncated types:
 
 <div id="preview-symbol-names">
   <style>
+    #preview-symbol-names .doc-symbol-parameter::after {
+      content: "P";
+    }
+
     #preview-symbol-names .doc-symbol-attribute::after {
       content: "A";
     }
@@ -214,6 +255,7 @@ For example, to use single letters instead of truncated types:
     }
   </style>
   <ul>
+    <li>Parameter: <code class="doc-symbol doc-symbol-parameter"></code></li>
     <li>Attribute: <code class="doc-symbol doc-symbol-attribute"></code></li>
     <li>Function: <code class="doc-symbol doc-symbol-function"></code></li>
     <li>Method: <code class="doc-symbol doc-symbol-method"></code></li>
@@ -241,7 +283,7 @@ for filepath in sorted(path for path in Path(basedir).rglob("*") if "_base" not 
     )
 ```
 
-See them [in the repository](https://github.com/mkdocstrings/python/tree/master/src/mkdocstrings_handlers/python/templates/).
+See them [in the repository](https://github.com/mkdocstrings/python/tree/main/src/mkdocstrings_handlers/python/templates/).
 See the general *mkdocstrings* documentation to learn how to override them: https://mkdocstrings.github.io/theming/#templates.
 
 Each one of these templates extends a base version in `theme/_base`. Example:
@@ -280,7 +322,7 @@ and the Jinja context available in their scope.
 Available context:
 
 - `config`: The handler configuration (dictionary).
-- `module`: The [Module][griffe.dataclasses.Module] instance.
+- `module`: The [Module][griffe.Module] instance.
 
 #### `class.html`
 
@@ -297,7 +339,7 @@ Available context:
 Available context:
 
 - `config`: The handler configuration (dictionary).
-- `class`: The [Class][griffe.dataclasses.Class] instance.
+- `class`: The [Class][griffe.Class] instance.
 
 #### `function.html`
 
@@ -311,7 +353,7 @@ Available context:
 Available context:
 
 - `config`: The handler configuration (dictionary).
-- `function`: The [Function][griffe.dataclasses.Function] instance.
+- `function`: The [Function][griffe.Function] instance.
 
 #### `attribute.html`
 
@@ -324,14 +366,14 @@ Available context:
 Available context:
 
 - `config`: The handler configuration (dictionary).
-- `attribute`: The [Attribute][griffe.dataclasses.Attribute] instance.
+- `attribute`: The [Attribute][griffe.Attribute] instance.
 
 #### Docstring sections
 
 In `docstring/attributes.html`,
-`docstring/functions.html`, 
-`docstring/classes.html`, 
-`docstring/modules.html`, 
+`docstring/functions.html`,
+`docstring/classes.html`,
+`docstring/modules.html`,
 `docstring/other_parameters.html`,
 `docstring/parameters.html`,
 `docstring/raises.html`,
@@ -346,7 +388,7 @@ and `docstring/yields.html`:
 
 Available context:
 
-- `section`: The [DocstringSection][griffe.docstrings.dataclasses.DocstringSection] instance (see `DocstringSection*` subclasses).
+- `section`: The [DocstringSection][griffe.DocstringSection] instance (see `DocstringSection*` subclasses).
 
 ### Syntax highlight in signatures
 
