@@ -1,8 +1,10 @@
-{% if config.show_labels and labels %}
-  {{ log.debug("Rendering labels") }}
-  <span class="doc doc-labels">
-    {% for label in labels|sort %}
-      <small class="doc doc-label doc-label-{{ label }}"><code>{{ label }}</code></small>
-    {% endfor %}
-  </span>
-{% endif %}
+{# YORE: Bump 2: Remove file. #}
+{% extends "_base/labels.html.jinja" %}
+
+{% block logs scoped %}
+  {{ super() }}
+  {{ log.warning(
+        "DeprecationWarning: Extending '_base/labels.html' is deprecated, extend '_base/labels.html.jinja' instead. ",
+        once=True,
+      ) }}
+{% endblock logs %}

@@ -13,7 +13,7 @@ for py3vers in $(py3versions -s); do
         echo "Content of current working folder:\n" && \
         ls -la && \
         echo "Running tests...\n" && \
-        ${py3vers} -m pytest -sv tests && \
+        ${py3vers} -m pytest -sv -k 'not test_format_code' tests && \
         rm -rf .pytest_cache || exit 1
 done
 

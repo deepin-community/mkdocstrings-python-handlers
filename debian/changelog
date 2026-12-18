@@ -1,3 +1,88 @@
+mkdocstrings-python-handlers (1.16.10-1) unstable; urgency=medium
+
+  * [5307c07] New upstream version 1.16.10
+  * [924117b] d/control: Bump dep on mkdocstrings to >= 0.29
+  * [4dfb818] d/control: Bump dep on python3-griffe >> 1.6.2
+
+ -- Carsten Schoenert <c.schoenert@t-online.de>  Thu, 10 Apr 2025 17:06:09 +0200
+
+mkdocstrings-python-handlers (1.16.7-1) unstable; urgency=medium
+
+  * [09cb9d7] New upstream version 1.16.7
+
+ -- Carsten Schoenert <c.schoenert@t-online.de>  Sat, 22 Mar 2025 11:43:41 +0200
+
+mkdocstrings-python-handlers (1.16.5-1) unstable; urgency=medium
+
+  * [7ad24de] d/rules: Also clean out .mypy_cache folder on dh_clean
+  * [d743238] New upstream version 1.16.5
+  * [406c238] d/control: Bump B-D on mkdocstrings to 0.28.3
+  * [c714997] d/control: Add binary dep on mkdocstrings >= 0.28.3
+
+ -- Carsten Schoenert <c.schoenert@t-online.de>  Tue, 18 Mar 2025 12:45:22 +0200
+
+mkdocstrings-python-handlers (1.16.2-1) unstable; urgency=medium
+
+  * [a02b9de] New upstream version 1.16.2
+  * [a835e77] d/control: Add some version requirements on {B-,}D
+  * [c5f75ee] d/control: Add temporary B-D on mkdocs-get-deps
+  * [665cb9c] d/control: Bump Standards-Version to 4.7.2
+    No further changes needed.
+  * [f379468] autopkgtest: Add here too temporary test dep
+
+ -- Carsten Schoenert <c.schoenert@t-online.de>  Sat, 15 Mar 2025 09:25:55 +0200
+
+mkdocstrings-python-handlers (1.13.0-1) unstable; urgency=medium
+
+  * [8903923] New upstream version 1.13.0
+  * [58f0b8c] d/control: Add new B-D for test suite
+  * [20185d7] d/rules: Add variable PYBUILD_TEST_ARGS
+  * [34dd9e7] autopkgtest: Also exclude test_format_code() here
+  * [1c19097] autopkgtest: Add new needed packages for tests
+  * [e53acc7] d/copyright: Update year data
+
+ -- Carsten Schoenert <c.schoenert@t-online.de>  Sun, 12 Jan 2025 09:17:25 +0200
+
+mkdocstrings-python-handlers (1.12.2-1) unstable; urgency=medium
+
+  * [a22033f] New upstream version 1.12.2
+
+ -- Carsten Schoenert <c.schoenert@t-online.de>  Wed, 13 Nov 2024 07:58:24 +0100
+
+mkdocstrings-python-handlers (1.11.1-2) unstable; urgency=medium
+
+  * [4bedf81] d/control: Set a dependency on mkdocs-autorefs >= 1.2.0
+
+ -- Carsten Schoenert <c.schoenert@t-online.de>  Mon, 16 Sep 2024 21:51:24 +0200
+
+mkdocstrings-python-handlers (1.11.1-1) unstable; urgency=medium
+
+  * [5ccc1a9] New upstream version 1.11.1
+  * [839852e] d/control: Adjust required versions in B-D
+
+ -- Carsten Schoenert <c.schoenert@t-online.de>  Sat, 14 Sep 2024 10:03:45 +0200
+
+mkdocstrings-python-handlers (1.10.8-1) unstable; urgency=medium
+
+  [ Kathara Sasikumar ]
+  * [d64b840] New upstream version 1.10.8
+
+  [ Carsten Schoenert ]
+  * [a3feb5c] d/control: Adjust required versions in B-D
+  * [fecafe6] d/control: Drop dep on mkdocstrings for binary package
+  * [6308748] d/t/control: Drop non needed packages
+
+ -- Carsten Schoenert <c.schoenert@t-online.de>  Thu, 29 Aug 2024 20:22:08 +0200
+
+mkdocstrings-python-handlers (1.10.5-1) unstable; urgency=medium
+
+  * [592dde1] New upstream version 1.10.5
+  * [7337024] d/control: Add myself to Uploaders
+  * [7dd1928] d/control: Bump Standards-Version to 4.7.0
+    No further changes needed.
+
+ -- Kathara Sasikumar <katharasasikumar007@gmail.com>  Sat, 22 Jun 2024 19:46:44 +0530
+
 mkdocstrings-python-handlers (1.9.2-1) unstable; urgency=medium
 
   * [87691d7] New upstream version 1.9.2
